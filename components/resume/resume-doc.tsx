@@ -347,11 +347,19 @@ export function ResumeDoc({ locale }: { locale: Locale }) {
                   </Link>
                 </Text>
               )}
-              {p.appUrl && (
+              {p.appStoreUrl && (
                 <Text style={styles.techLine}>
-                  <Text style={styles.techLabel}>App: </Text>
-                  <Link src={p.appUrl} style={styles.link}>
-                    {p.appUrl.replace("https://", "")}
+                  <Text style={styles.techLabel}>App Store: </Text>
+                  <Link src={p.appStoreUrl} style={styles.link}>
+                    {p.appStoreUrl.replace("https://", "")}
+                  </Link>
+                </Text>
+              )}
+              {p.playStoreUrl && (
+                <Text style={styles.techLine}>
+                  <Text style={styles.techLabel}>Google Play: </Text>
+                  <Link src={p.playStoreUrl} style={styles.link}>
+                    {p.playStoreUrl.replace("https://", "")}
                   </Link>
                 </Text>
               )}

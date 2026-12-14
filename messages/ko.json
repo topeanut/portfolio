@@ -51,7 +51,8 @@
     "subtitle": "Selected Work",
     "viewLive": "라이브 보기",
     "viewCode": "코드 보기",
-    "viewApp": "앱 설치",
+    "viewAppStore": "App Store",
+    "viewPlayStore": "Google Play",
     "close": "닫기",
     "role": "역할",
     "others": "기타 프로젝트"
