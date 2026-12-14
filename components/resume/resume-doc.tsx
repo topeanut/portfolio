@@ -165,6 +165,7 @@ const SECTION_LABELS: Record<string, { ko: string; en: string }> = {
   education: { ko: "학력", en: "Education" },
   work: { ko: "경력", en: "Work Experience" },
   projects: { ko: "프로젝트", en: "Projects" },
+  otherProjects: { ko: "기타 프로젝트", en: "Other Projects" },
   smallProjects: { ko: "소규모 프로젝트", en: "Small Projects" },
   otherExperience: { ko: "기타 경력 및 경험", en: "Other Experience" },
 };
@@ -309,7 +310,7 @@ export function ResumeDoc({ locale }: { locale: Locale }) {
           <Text style={styles.sectionTitle}>
             {SECTION_LABELS.projects[locale]}
           </Text>
-          {resumeProjects.map((p) => (
+          {resumeProjects.filter((p) => !p.archived).map((p) => (
             <View key={p.slug} style={styles.projectItem} wrap={false}>
               <View style={styles.projectHeader}>
                 <Text style={styles.projectTitle}>{p.title}</Text>
@@ -355,6 +356,21 @@ export function ResumeDoc({ locale }: { locale: Locale }) {
                 </Text>
               )}
             </View>
+          ))}
+        </View>
+
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>
+            {SECTION_LABELS.otherProjects[locale]}
+          </Text>
+          {resumeProjects.filter((p) => p.archived).map((p) => (
+            <Bullet key={p.slug}>
+              {p.title}
+              {p.role ? ` | ${p.role[locale]}` : ""} | {p.summary[locale]}{" "}
+              <Text style={{ color: PALETTE.subtle }}>
+                ({formatPeriod(p.period, present)})
+              </Text>
+            </Bullet>
           ))}
         </View>
 
