@@ -516,15 +516,26 @@ export function Projects() {
                       {t("viewCode")}
                     </a>
                   )}
-                  {active.appUrl && (
+                  {active.appStoreUrl && (
                     <a
-                      href={active.appUrl}
+                      href={active.appStoreUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-4 py-2 text-sm font-medium hover:bg-foreground/5"
                     >
                       <Smartphone className="h-4 w-4" />
-                      {t("viewApp")}
+                      {t("viewAppStore")}
+                    </a>
+                  )}
+                  {active.playStoreUrl && (
+                    <a
+                      href={active.playStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-4 py-2 text-sm font-medium hover:bg-foreground/5"
+                    >
+                      <Smartphone className="h-4 w-4" />
+                      {t("viewPlayStore")}
                     </a>
                   )}
                 </div>

@@ -51,7 +51,8 @@
     "subtitle": "Selected Work",
     "viewLive": "View Live",
     "viewCode": "View Code",
-    "viewApp": "Get App",
+    "viewAppStore": "App Store",
+    "viewPlayStore": "Google Play",
     "close": "Close",
     "role": "Role",
     "others": "Other Projects"

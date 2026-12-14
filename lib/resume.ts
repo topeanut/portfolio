@@ -36,7 +36,8 @@ export type ResumeProject = {
   techStack: string[];
   liveUrl?: string;
   codeUrl?: string;
-  appUrl?: string;
+  appStoreUrl?: string;
+  playStoreUrl?: string;
   gradient: string;
   cover?: string;
   preview?: string;
@@ -248,6 +249,8 @@ export const resumeProjects: ResumeProject[] = [
         },
       },
     ],
+    appStoreUrl: "https://apps.apple.com/kr/app/id6792470769",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=kr.co.dearbloom.mobile",
     gradient: "from-pink-400/30 via-rose-300/20 to-fuchsia-400/30",
   },
   {
@@ -299,6 +302,8 @@ export const resumeProjects: ResumeProject[] = [
       "Next.js",
       "Astro",
     ],
+    appStoreUrl: "https://apps.apple.com/kr/app/id6830693170",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=app.ourtoday",
     gradient: "from-sky-400/30 via-indigo-300/20 to-violet-400/30",
     cover: "/projects/ourtoday-feed.png",
     gallery: [
@@ -407,6 +412,8 @@ export const resumeProjects: ResumeProject[] = [
     ],
     liveUrl: "https://loopin.co.kr",
     codeUrl: "https://github.com/ITA-Loopin/loopin-fe",
+    appStoreUrl: "https://apps.apple.com/kr/app/id6775146643",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.loopin.co.kr",
     gradient: "from-orange-400/30 via-rose-400/20 to-amber-400/30",
     cover: "/projects/loopin-planner.png",
     gallery: [
@@ -510,7 +517,8 @@ export const resumeProjects: ResumeProject[] = [
     ],
     liveUrl: "https://valanse.kr",
     codeUrl: "https://github.com/ValanSee/ValanSe_Web",
-    appUrl: "https://play.google.com/store/apps/details?id=com.valanse&hl=ko",
+    appStoreUrl: "https://apps.apple.com/kr/app/id6829772789",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.valanse",
     gradient: "from-slate-400/30 via-blue-400/20 to-orange-400/30",
     cover: "/projects/valanse-home.png",
     gallery: [
