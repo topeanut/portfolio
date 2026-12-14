@@ -22,7 +22,7 @@
   },
   "hero": {
     "greeting": "Hi, I'm",
-    "role": "Software Engineer",
+    "role": "Frontend Developer (Full-stack)",
     "name": "Jeonghan Lee.",
     "ctaProjects": "View Projects",
     "ctaContact": "Get in Touch",
@@ -53,7 +53,8 @@
     "viewCode": "View Code",
     "viewApp": "Get App",
     "close": "Close",
-    "role": "Role"
+    "role": "Role",
+    "others": "Other Projects"
   },
   "experience": {
     "title": "Experience · Education",

@@ -183,6 +183,9 @@ function formatPeriod(p: Project["period"], present: string) {
   return `${p.start} — ${p.end ?? present}`;
 }
 
+const featuredProjects = projects.filter((p) => !p.archived);
+const archivedProjects = projects.filter((p) => p.archived);
+
 export function Projects() {
   const t = useTranslations("projects");
   const tExp = useTranslations("experience");
@@ -268,7 +271,7 @@ export function Projects() {
           }}
           className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {projects.map((p) => (
+          {featuredProjects.map((p) => (
             <motion.li
               key={p.slug}
               layoutId={`card-${p.slug}`}
@@ -338,6 +341,33 @@ export function Projects() {
             </motion.li>
           ))}
         </motion.ul>
+
+        {archivedProjects.length > 0 && (
+          <FadeIn>
+            <h3 className="mt-16 text-xl font-semibold">{t("others")}</h3>
+            <ul className="mt-4 divide-y divide-foreground/10 rounded-2xl border border-foreground/10 bg-card/60">
+              {archivedProjects.map((p) => (
+                <li key={p.slug}>
+                  <button
+                    type="button"
+                    onClick={() => openProject(p.slug)}
+                    className="flex w-full cursor-pointer flex-col gap-1 px-5 py-4 text-left transition-colors hover:bg-foreground/5 md:flex-row md:items-center md:gap-4"
+                  >
+                    <span className="font-mono text-xs text-muted md:w-40 md:shrink-0">
+                      {formatPeriod(p.period, tExp("present"))}
+                    </span>
+                    <span className="font-medium md:w-40 md:shrink-0">
+                      {p.title}
+                    </span>
+                    <span className="text-sm text-muted">
+                      {p.summary[locale]}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
+        )}
       </div>
 
       <AnimatePresence>

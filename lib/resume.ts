@@ -46,6 +46,7 @@ export type ResumeProject = {
     aspect?: "mobile" | "web";
   }[];
   galleryAspect?: "mobile" | "web";
+  archived?: boolean;
 };
 
 export type WorkExperience = {
@@ -75,15 +76,15 @@ export type OtherExperience = {
 
 export const profile: ResumeProfile = {
   name: { ko: "이정한", en: "Jeonghan Lee" },
-  role: { ko: "소프트웨어 엔지니어", en: "Software Engineer" },
+  role: { ko: "프론트엔드 개발자 (풀스택)", en: "Frontend Developer (Full-stack)" },
   phone: "+82 10-2748-1648",
   email: "ljhh1648@gmail.com",
   github: { label: "github.com/topeanut", href: "https://github.com/topeanut" },
   blog: { label: "fidcod.tistory.com", href: "https://fidcod.tistory.com/" },
   introduction: [
     {
-      ko: "웹 프론트엔드에서 시작해 API 서버, 인증, 인프라, 데이터 집계까지 범위를 넓혀 온 소프트웨어 엔지니어입니다. 다양한 서비스의 기획·개발·배포를 경험했고, 필요에 따라 파트장을 겸하며 팀을 이끌었습니다.",
-      en: "A software engineer who started on the web frontend and has expanded into API servers, auth, infrastructure, and data aggregation. I've taken services through planning, development, and deployment, and led teams as part lead when needed.",
+      ko: "웹 프론트엔드에서 시작해 API 서버, 인증, 인프라, 데이터 집계까지 범위를 넓혀 온 프론트엔드 개발자입니다. 다양한 서비스의 기획·개발·배포를 경험했고, 필요에 따라 파트장을 겸하며 팀을 이끌었습니다.",
+      en: "A frontend developer who started on the web frontend and has expanded into API servers, auth, infrastructure, and data aggregation. I've taken services through planning, development, and deployment, and led teams as part lead when needed.",
     },
     {
       ko: "직군을 넘나드는 협업을 중요하게 생각하며, 다양한 팀원들과 적극적으로 소통하며 프로젝트를 수행해왔습니다.",
@@ -135,14 +136,15 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export const certifications: Certification[] = [
-  { name: { ko: "정보처리산업기사", en: "Engineer Information Processing" } },
+  { name: { ko: "정보처리기사", en: "Engineer Information Processing" } },
+  { name: { ko: "SQL 개발자(SQLD)", en: "SQL Developer (SQLD)" } },
 ];
 
 export const education: Education[] = [
   {
     school: { ko: "홍익대학교", en: "Hongik University" },
-    major: { ko: "컴퓨터공학과", en: "Computer Engineering" },
-    period: { start: "2022.03" },
+    major: { ko: "컴퓨터공학과 (졸업 예정)", en: "Computer Engineering (expected)" },
+    period: { start: "2022.03", end: "2028.08" },
   },
 ];
 
@@ -150,24 +152,20 @@ export const workExperiences: WorkExperience[] = [
   {
     slug: "jeonneung-it",
     company: { ko: "전능아이티", en: "Jeonneung IT" },
-    role: { ko: "프론트엔드 엔지니어", en: "Frontend Engineer" },
+    role: { ko: "프론트엔드 연구원", en: "Frontend Developer (Researcher)" },
     period: { start: "2025.04" },
     bullets: [
       {
-        ko: "SSR 전환 SEO — CSR 목록 페이지를 지역·카테고리 조합 SSR 페이지로 전환하고 Sitemap·구조화 데이터·noindex 기준을 설계. 검색 유입이 거의 없던 페이지에서 일평균 노출 1,300회·클릭 31회 달성",
-        en: "SSR migration for SEO — converted CSR list pages into region/category SSR pages and designed sitemap, structured data, and noindex rules; pages with almost no search traffic reached ~1,300 daily impressions and 31 daily clicks",
+        ko: "SSR 전환 SEO — CSR 목록 페이지를 지역·카테고리 조합 SSR 페이지로 전환하고 Sitemap·구조화 데이터·noindex 기준을 설계. 팀 SEO 작업으로 병원 목록 검색 노출 3.3만→17.3만, 클릭 673→2,690(GSC 28일 비교, 팀 공동)",
+        en: "SSR migration for SEO — converted CSR list pages into region/category SSR pages and designed sitemap, structured data, and noindex rules; with the team's SEO work, hospital-list search impressions grew 33k→173k and clicks 673→2,690 (GSC 28-day comparison, team effort)",
       },
       {
-        ko: "API 서버 인증 대행 프록시 — 웹뷰 이관으로 끊긴 쓰기 API 인증을 서명 헤더 기반 프록시 엔드포인트 7개로 연결. 경로 파라미터 검증 파이프와 Jest 테스트 작성, 프로덕션 본인인증 장애 원인 추적·복구",
-        en: "Auth-delegating API proxy — restored write APIs broken by a webview migration with 7 proxy endpoints over a signed-header trust path; added a path-parameter validation pipe with Jest tests and traced/recovered a production identity-verification outage",
+        ko: "API 서버 인증 대행 프록시 — 웹뷰 이관으로 끊긴 쓰기 API 인증을 서명 헤더 기반 프록시 엔드포인트 7개로 연결. 경로 파라미터 검증 파이프와 Jest 테스트 작성",
+        en: "Auth-delegating API proxy — restored write APIs broken by a webview migration with 7 proxy endpoints over a signed-header trust path; added a path-parameter validation pipe with Jest tests",
       },
       {
         ko: "Next.js → Astro 점진 이관 — 레거시 웹앱의 지면 10여 개(목록·상세·상담신청·인앱 홈 등)를 Astro SSR로 옮기고 지면마다 레거시를 바로 걷어내 약 3.1만 줄 삭제. 구 URL은 301/308로 흡수해 검색 자산을 지키고, BigQuery로 193개 페이지 사용량을 분류해 정리 근거를 마련. 사이트맵 오리진을 S3로 직결(응답 760KB→28KB)",
         en: "Incremental Next.js → Astro migration — moved 10+ legacy surfaces (lists, details, consultation form, in-app home) to Astro SSR and deleted each legacy page right after its move (~31k lines removed); kept search equity with 301/308 redirects, classified usage of 193 pages in BigQuery to justify cleanup, and pointed the sitemap origin at S3 (760KB→28KB)",
-      },
-      {
-        ko: "측정 품질 — 앱 웹뷰 화면이 웹 GA에도 잡히던 이중 집계(웹 세션의 약 77%)를 찾아 앱/웹 측정을 분리하고, Astro 이관 후 page_view 누락을 주간 점검으로 발견해 당일 복구",
-        en: "Measurement quality — found that in-app webview screens were double-counted in web GA (~77% of web sessions) and split app/web tracking; caught a page_view gap after the Astro migration through weekly checks and fixed it the same day",
       },
       {
         ko: "사내 지표 플랫폼 — 동료가 만든 Evidence 대시보드를 이어받아 이상치 자동 점검·알려진 결손 관리·SQL CI·지표가 쓰는 GA 이벤트를 지운 PR을 잡는 CI·Google 로그인을 추가하고, 운영·기획팀용 대시보드 7종 이상을 Prefect 적재와 함께 구축(운영팀 주간회의 지표로 사용)",
@@ -191,8 +189,8 @@ export const resumeProjects: ResumeProject[] = [
     title: "DearBloom",
     period: { start: "2026.07" },
     summary: {
-      ko: "졸업 스냅 작가와 고객을 연결하는 매칭 서비스. 비로그인 탐색 페이지는 Astro SSR, 로그인 이후 앱은 Next.js로 분리한 모노레포 구조로 운영 중.",
-      en: "A matching service connecting graduation-snap photographers with customers. Runs as a monorepo split into Astro SSR for public browsing pages and Next.js for the logged-in app.",
+      ko: "졸업 스냅 작가와 고객을 연결하는 매칭 서비스. 비로그인 탐색 페이지는 Astro SSR, 로그인 이후 앱은 Next.js로 분리한 모노레포 구조이며, 웹과 앱을 Google Play, App Store에 출시.",
+      en: "A matching service connecting graduation-snap photographers with customers. Runs as a monorepo split into Astro SSR for public browsing pages and Next.js for the logged-in app; web and apps released on Google Play and the App Store.",
     },
     role: {
       ko: "프론트엔드 개발 · 초기 구조 설계 (FE 2인 팀)",
@@ -257,8 +255,8 @@ export const resumeProjects: ResumeProject[] = [
     title: "OurToday",
     period: { start: "2026.05" },
     summary: {
-      ko: "연인이 3줄 일기와 사진으로 관계를 기록하는 아카이빙 서비스. 기획부터 백엔드·웹·앱·배포까지 혼자 설계하고 구축.",
-      en: "An archiving service where couples record their relationship with three-line diaries and photos. Planned, designed and built the backend, web, apps and deployment solo.",
+      ko: "연인이 3줄 일기와 사진으로 관계를 기록하는 아카이빙 서비스. 기획부터 백엔드·웹·앱·배포까지 혼자 설계하고 구축해 Google Play, App Store에 출시.",
+      en: "An archiving service where couples record their relationship with three-line diaries and photos. Planned, designed and built the backend, web, apps and deployment solo; released on Google Play and the App Store.",
     },
     role: {
       ko: "풀스택 개발 (1인)",
@@ -359,10 +357,6 @@ export const resumeProjects: ResumeProject[] = [
         en: "5 public skills — browser MCP selection, test proposals for a change, background PR-review polling and handling, paste-ready Slack posts, and PR creation behind an approval gate",
       },
       {
-        ko: "이슈→PR 8단계 파이프라인(컨텍스트·계획·워크트리·구현·리뷰·테스트·배포·아카이브) 설계, 계획·배포 전 승인 게이트",
-        en: "Designed an 8-step issue-to-PR pipeline (context, plan, worktree, implement, review, test, ship, archive) with approval gates before planning and deploy",
-      },
-      {
         ko: "범용 스킬과 회사별 값(conventions)을 분리하는 구조로 재사용성 확보, Agensi 마켓플레이스에 무료 5종 등록",
         en: "Split generic skills from company-specific conventions for reuse; listed 5 free skills on the Agensi marketplace",
       },
@@ -376,12 +370,12 @@ export const resumeProjects: ResumeProject[] = [
     title: "Loopin",
     period: { start: "2025.10" },
     summary: {
-      ko: "AI 플래너로 루틴(루프)을 만들고, 캘린더로 진척을 관리하며, 팀 루프로 함께 동기부여하는 학습 루틴 플랫폼. 모바일 웹으로 운영 중이며, 동일 코드 기반 안드로이드 웹뷰 앱도 함께 작업 중.",
-      en: "A learning-routine platform — create loops with an AI planner, track them on a calendar, and stay motivated through team loops. Live as a mobile web app, with an Android WebView wrapper in progress.",
+      ko: "AI 플래너로 루틴(루프)을 만들고, 캘린더로 진척을 관리하며, 팀 루프로 함께 동기부여하는 학습 루틴 플랫폼. 웹과 같은 코드 기반 웹뷰 앱으로 Google Play, App Store에 출시해 운영 중.",
+      en: "A learning-routine platform — create loops with an AI planner, track them on a calendar, and stay motivated through team loops. Live on the web and as webview apps on Google Play and the App Store.",
     },
     role: {
-      ko: "프론트엔드 개발 (FE 2인 팀)",
-      en: "Frontend (2-person FE team)",
+      ko: "프론트엔드 파트장 (FE 2인 팀)",
+      en: "Frontend Lead (2-person FE team)",
     },
     responsibilities: [
       {
@@ -389,20 +383,16 @@ export const resumeProjects: ResumeProject[] = [
         en: "AI planner chat — natural-language flow that generates and selects recommended loops. Built on SSE (Server-Sent Events) for one-way streaming; usePlannerChat accumulates tokens for incremental rendering and parses recommendation-card JSON inline.",
       },
       {
-        ko: "인증·온보딩 — OAuth 콜백 라우트, Redux authSlice, providers 및 닉네임 입력 + 4단계 이미지 온보딩 페이지 구현.",
-        en: "Auth & onboarding — OAuth callback route, Redux authSlice, providers, nickname entry, and the 4-step image onboarding pages.",
-      },
-      {
         ko: "공통 API 라이브러리(api.ts) 및 디자인 시스템 컴포넌트(Button / Dialog / Sheet / Segmented control / ActionButton) 공통화와 Storybook 정리.",
         en: "Shared API library (api.ts) and design-system primitives (Button / Dialog / Sheet / Segmented control / ActionButton), with Storybook coverage.",
       },
       {
-        ko: "마이페이지, 알림, 개인정보 처리방침, 서비스 소개(introduce) 페이지 및 (auth) 라우트 그룹 + 패럴렐 헤더 슬롯 구조 리팩터링.",
-        en: "My-page, notifications, privacy policy, the service-introduce page, and an (auth) route-group refactor with parallel-route header slots.",
+        ko: "(auth) 라우트 그룹 + 패럴렐 헤더 슬롯 구조 리팩터링, 팀원 코드 리뷰·머지 담당.",
+        en: "Refactored into an (auth) route group with parallel-route header slots; owned teammates' code review and merges.",
       },
       {
-        ko: "안드로이드 웹뷰 앱 동시 진행 — 동일 코드베이스를 네이티브 셸에 얹는 작업.",
-        en: "Android WebView app in parallel — wrapping the same codebase in a native shell.",
+        ko: "웹뷰 앱 — 같은 코드베이스를 네이티브 셸에 얹어 Google Play, App Store에 출시.",
+        en: "Webview apps — wrapped the same codebase in a native shell and released on Google Play and the App Store.",
       },
     ],
     techStack: [
@@ -462,8 +452,8 @@ export const resumeProjects: ResumeProject[] = [
     title: "ValanSe",
     period: { start: "2025.05" },
     summary: {
-      ko: "밸런스 게임에 진심인 사람들을 위한 플랫폼. 카카오 로그인 기반으로 밸런스 게임을 만들고 투표하고 댓글로 공유하는 서비스 — 웹과 Google Play 안드로이드 앱으로 운영 중이며, App Store 출시 진행 중.",
-      en: "A platform for balance-game enthusiasts — create, vote, comment, and share. Kakao OAuth; live on the web and as an Android app on Google Play, with an App Store release in progress.",
+      ko: "밸런스 게임에 진심인 사람들을 위한 플랫폼. 카카오 로그인 기반으로 밸런스 게임을 만들고 투표하고 댓글로 공유하는 서비스 — 웹과 Google Play, App Store 앱으로 운영 중.",
+      en: "A platform for balance-game enthusiasts — create, vote, comment, and share. Kakao OAuth; live on the web and as apps on Google Play and the App Store.",
     },
     role: {
       ko: "팀장 / 프론트엔드 파트장 / 기획 (FE 2인 팀)",
@@ -577,6 +567,7 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     slug: "cmc-allground",
+    archived: true,
     title: "All Ground",
     period: { start: "2026.05", end: "2026.05" },
     summary: {
@@ -662,6 +653,7 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     slug: "career-for-me",
+    archived: true,
     title: "Career for Me",
     period: { start: "2025.01", end: "2025.02" },
     summary: {
@@ -706,6 +698,7 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     slug: "travel-compass",
+    archived: true,
     title: "Travel Compass",
     period: { start: "2024.01", end: "2024.07" },
     summary: {
@@ -758,6 +751,7 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     slug: "peer",
+    archived: true,
     title: "Peer",
     period: { start: "2024.04", end: "2024.05" },
     summary: {
@@ -864,6 +858,7 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     slug: "twc",
+    archived: true,
     title: "Twincle",
     period: { start: "2025.02", end: "2025.02" },
     summary: {
@@ -899,6 +894,7 @@ export const resumeProjects: ResumeProject[] = [
   },
   {
     slug: "mypath",
+    archived: true,
     title: "MyPath",
     role: { ko: "풀스택 개발", en: "Full-stack Developer" },
     period: { start: "2023.08", end: "2023.08" },
